@@ -93,14 +93,6 @@ const jsonLd = {
   foundingDate: "2017-06-13",
   description: companyProfile.description,
   areaServed: "Worldwide",
-  makesOffer: productSeries.map((series) => ({
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Product",
-      name: series.series,
-      description: series.summary,
-    },
-  })),
 };
 
 export default function Home() {
