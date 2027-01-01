@@ -104,7 +104,7 @@ export default async function ProductDetailPage({
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/70">
               {series.summary}
-              {isCrSeries && " Compare the right cobot palletizer for your carton weight, target output and required stack height."}
+              {isCrSeries && " Compare cobot palletizer configurations for your carton weight, target output and required stack height."}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               {isCrSeries ? (
