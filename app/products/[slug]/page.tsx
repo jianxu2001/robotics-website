@@ -1,3 +1,4 @@
+import { PalletizerQuote } from "@/components/palletizer-quote";
 import { isProductRender } from "@/lib/product-media";
 import { RelatedSelectionGuides } from "@/components/selection-guide";
 import { cr50lCasePaths } from "@/lib/cr50l-case";
@@ -68,7 +69,7 @@ export default async function ProductDetailPage({
   const structuredData = getProductSeriesStructuredData(series);
   const isCrSeries = series.slug === "cr-series";
   const seriesPath = `/products/${series.slug}`;
-  const crQuote = projectContactHref(seriesPath, "carton-palletizing");
+  const crQuote = "#quote";
   const crPhotos = photoContactLinks("en", { sourcePath: seriesPath, topic: "carton-palletizing" });
 
   return (
@@ -100,12 +101,12 @@ export default async function ProductDetailPage({
               {series.series}
             </p>
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight md:text-6xl">
-              {series.title}
+              {isCrSeries ? "30 kg and 50 kg Cobot Palletizers" : series.title}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/70">
-              {series.summary}
+              {isCrSeries ? "Compare CR30, CR30L, CR50 and CR50L for carton stacking. All have 1,900 mm reach. Choose a base by loaded pallet height and a payload by the combined weight of cartons and tooling." : series.summary}
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {isCrSeries ? (
                 <>
                   <CtaLink href={crQuote}>Request a Palletizer Quote</CtaLink>
@@ -114,7 +115,7 @@ export default async function ProductDetailPage({
                 </>
               ) : (
                 <>
-                  <CtaLink href="/contact">Request Model Selection</CtaLink>
+                  <CtaLink href={projectContactHref(seriesPath)}>Request Model Selection</CtaLink>
                   <CtaLink href="/products" variant="secondary">Back to Products</CtaLink>
                 </>
               )}
@@ -122,6 +123,8 @@ export default async function ProductDetailPage({
             </div>
           </div>
         </section>
+
+        {isCrSeries && <PalletizerQuote sourcePath={seriesPath} topic="carton-palletizing" />}
 
         <section className="section-shell">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -148,8 +151,8 @@ export default async function ProductDetailPage({
             <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
               <SectionHeading
                 eyebrow="Product highlights"
-                title="Engineered for factory-grade automation."
-                description="Compare the model specifications below, then review tooling, payload and layout requirements with our engineering team."
+                title={isCrSeries ? "Fixed base or lifting column?" : "Engineered for factory-grade automation."}
+                description={isCrSeries ? "For a 2,100 mm loaded pallet, start with CR30L or CR50L. For a 1,600 mm stack including the pallet, check the fixed-base models first. Confirm the pickup level and farthest pallet corner before ordering." : "Compare the model specifications below, then review tooling, payload and layout requirements with our engineering team."}
               />
               <div className="grid gap-4">
                 {series.highlights.map((highlight) => (

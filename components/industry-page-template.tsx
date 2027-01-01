@@ -5,7 +5,7 @@ import { IndustrialCard } from "@/components/industrial-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteHeader } from "@/components/site-header";
 import type { IndustryPage } from "@/lib/industry-pages";
-import { whatsappUrl } from "@/lib/contact";
+import { photoContactLinks, projectContactHref } from "@/lib/contact-context";
 import { getIndustryPageStructuredData, serializeJsonLd } from "@/lib/seo";
 
 type IndustryPageTemplateProps = {
@@ -109,6 +109,9 @@ function AutomationSection({
 
 export function IndustryPageTemplate({ page }: IndustryPageTemplateProps) {
   const structuredData = getIndustryPageStructuredData(page);
+  const sourcePath = `/industries/${page.slug}`;
+  const contactHref = projectContactHref(sourcePath);
+  const whatsappUrl = photoContactLinks("en", { sourcePath }).whatsapp;
 
   return (
     <>
@@ -142,11 +145,17 @@ export function IndustryPageTemplate({ page }: IndustryPageTemplateProps) {
               {page.heroDescription}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <CtaLink href="/contact">Discuss Your Automation Project</CtaLink>
+              <CtaLink href={contactHref}>Discuss Your Automation Project</CtaLink>
               <CtaLink href={whatsappUrl} variant="secondary">
                 WhatsApp
               </CtaLink>
             </div>
+            {page.slug === "food-ingredients" && (
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#ffdb86] underline underline-offset-4">
+                <Link href="/solutions/robotic-carton-palletizing-system">Cobot palletizing for sealed cases</Link>
+                <Link href="/solutions/robotic-bag-palletizing-system">Palletizers for ingredient bags</Link>
+              </div>
+            )}
             </div>
             <figure className="overflow-hidden rounded-lg border border-white/10 bg-[#0b131b]">
               <div className="relative aspect-[4/3]">
@@ -409,7 +418,7 @@ export function IndustryPageTemplate({ page }: IndustryPageTemplateProps) {
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                  <CtaLink href="/contact">Request Engineering Review</CtaLink>
+                  <CtaLink href={contactHref}>Request Engineering Review</CtaLink>
                   <CtaLink href={whatsappUrl} variant="secondary">
                     WhatsApp
                   </CtaLink>
