@@ -78,3 +78,28 @@ test("carton application navigation leads to the carton solution with a direct i
   assert.ok(carton.recommendedSeries.includes("CR Series"));
   assert.ok(industrySolutionsZh.find((entry) => entry.slug === "palletizing").recommendedSeries.includes("CR Series"));
 });
+
+
+test("CR and bag selection copy matches buyer intent without changing inquiry routes", async () => {
+  const { solutionPages } = await import("../lib/solution-pages.ts");
+  const { productSeries } = await import("../lib/catalog.ts");
+  const { getProductSeriesMetaTitle, getProductSeriesMetaDescription, getSolutionPageStructuredData, localizedAlternates } = await import("../lib/seo.ts");
+  const cr = productSeries.find((entry) => entry.slug === "cr-series");
+  const carton = solutionPages.find((entry) => entry.inquiryTopic === "carton-palletizing");
+  const bag = solutionPages.find((entry) => entry.inquiryTopic === "bag-palletizing");
+  assert.match(getProductSeriesMetaTitle(cr), /Collaborative Palletizers/);
+  assert.match(getProductSeriesMetaDescription(cr), /cobot palletizers/);
+  assert.equal(localizedAlternates("/products/cr-series", "/products/cr-series", "/zh/products/cr-series").languages["zh-CN"], "https://www.scr-robot.com/zh/products/cr-series");
+  assert.ok(carton.faq.some(({ question, answer }) => /two carton infeed/.test(question) && /combined peak/.test(answer)));
+  assert.ok(bag.faq.some(({ question, answer }) => /25 kg or 50 kg/.test(question) && /peak arrival rate/.test(answer)));
+  assert.ok(bag.internalLinks.some(({ href }) => href === "/products/sar-series"));
+  for (const page of [carton, bag]) {
+    const path = "/solutions/" + page.slug;
+    const link = new URL(projectContactHref(path, page.inquiryTopic), "https://www.scr-robot.com");
+    assert.equal(link.searchParams.get("source"), path);
+    assert.equal(link.searchParams.get("topic"), page.inquiryTopic);
+    assert.equal(link.hash, "#inquiry");
+    const faq = getSolutionPageStructuredData(page).find((entry) => entry["@type"] === "FAQPage");
+    assert.equal(faq.mainEntity.length, page.faq.length);
+  }
+});
