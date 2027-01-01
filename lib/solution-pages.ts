@@ -371,9 +371,9 @@ export const solutionPages: SolutionPage[] = [
     inquiryTopic: "bag-palletizing",
     title: "Robotic Bag Palletizing System",
     seoTitle:
-      "Robotic Bag Palletizing System for 20–50 kg Bags | SCR Robot",
+      "Robotic Bag Palletizer for 20–50 kg Bags | SCR Robot",
     description:
-      "Robotic bag palletizing systems for 20–50 kg filled bags. Automatic pallet stacking with configurable patterns, bag flattening, and conveyor integration. Request engineering review.",
+      "Compare robot, gripper and conveyor options for automatic stacking of 20–50 kg filled bags. Share bag weight, target bags per hour and pallet layout for sizing.",
     eyebrow: "Bag palletizing automation",
     heroTitle:
       "Robotic Bag Palletizing System for 20–50 kg Bags",
@@ -486,6 +486,11 @@ export const solutionPages: SolutionPage[] = [
           "Yes. SCR Robot selects the robot model, gripper type, and cycle parameters based on the actual filled bag weight, surface friction, and fill consistency. Bags in the 20–50 kg range are the most common application for our palletizing robots. The robot payload includes an engineering margin for gripper weight and dynamic acceleration so the cell runs within a safe working envelope.",
       },
       {
+        question: "How do I estimate the required output for a 25 kg or 50 kg bag palletizer?",
+        answer:
+          "Divide the required kilograms per hour by the filled bag weight to obtain the corresponding bags per hour. Share the peak arrival rate from the bagging machine as well as the average. Equipment selection also depends on pickup and placement travel, bag shape, pallet pattern and exchange time. The nominal robot movement rate alone is not the complete line capacity.",
+      },
+      {
         question: "Can the system support different pallet patterns?",
         answer:
           "Yes. The PLC/HMI stores pallet pattern recipes for different bag sizes, layer counts, column or interlocking patterns, and pallet types. Operators select the recipe from the HMI, and the robot adjusts pick position, placement coordinates, and layer sequence automatically. Custom patterns can be programmed during commissioning based on your stacking requirements.",
@@ -523,6 +528,11 @@ export const solutionPages: SolutionPage[] = [
         text: "Dedicated 180 kg payload palletizing robot with 3,200 mm reach for large bag and carton end-of-line stacking.",
       },
       {
+        title: "SAR Long-Reach Industrial Transfer Robots",
+        href: "/products/sar-series",
+        text: "Compare long-reach robot platforms where wide pallet positions or transfer distances affect bag palletizing layouts.",
+      },
+      {
         title: "ECR Light-Duty Palletizing Robots",
         href: "/products/ecr-series",
         text: "Compact four-axis robots for lighter palletizing, transfer, and packaging applications with 3–100 kg payload range.",
@@ -539,7 +549,7 @@ export const solutionPages: SolutionPage[] = [
     inquiryTopic: "carton-palletizing",
     title: "Carton Palletizing System",
     seoTitle: "Robotic Carton Palletizing System | SCR Robot",
-    description: "Plan a collaborative carton palletizing system from conveyor infeed to pallet exchange. Compare CR workstation configurations and request a quote.",
+    description: "Plan a carton palletizing system from conveyor infeed to pallet exchange. Compare single- or dual-infeed requirements and CR workstation configurations before requesting a quote.",
     eyebrow: "End-of-line automation",
     heroTitle: "Robotic Carton Palletizing System",
     heroDescription: "Stack sealed cartons from a conveyor onto pallets using an SCR CR collaborative palletizer. Configure carton pickup, pallet positions and stack height around the end of your packing line.",
@@ -599,7 +609,7 @@ export const solutionPages: SolutionPage[] = [
     ],
     quoteInputs: [
       "Carton length, width and height, plus minimum and maximum weight",
-      "Required cartons per minute and a short infeed video if available",
+      "Required cartons per minute, including combined peak rate if there are two infeed lines, and a short infeed video if available",
       "Pallet dimensions, pattern and target stack height including the pallet",
       "Conveyor height, available floor space and pallet exchange method"
     ],
@@ -611,6 +621,10 @@ export const solutionPages: SolutionPage[] = [
       {
         question: "Can the system connect to an existing carton conveyor?",
         answer: "We can review the existing infeed and its controls. Send the pickup height, carton direction and arrival rate so the interface can be included in the proposal."
+      },
+      {
+        question: "Can one cobot palletizer serve two carton infeed lines?",
+        answer: "It may be possible if both pickup points fit the usable working envelope with the selected tool and the combined peak carton rate fits the complete palletizing cycle. Share each conveyor's discharge position, height and arrival rate, whether both lines run at the same time, the carton sizes and the available pallet positions. The layout and controls review determines whether one robot or separate cells are more practical."
       },
       {
         question: "Does the 30 kg or 50 kg figure describe carton weight?",
