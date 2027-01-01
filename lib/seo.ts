@@ -272,9 +272,9 @@ const productSeriesMetadataOverrides: Record<
       "Explore the STC10 press transfer robot: 10 kg payload and 1,450 mm reach. Review catalog specifications and a real multi-press loading and unloading video.",
   },
   "cr-series": {
-    title: "30 kg & 50 kg Cobot Palletizers | CR Series | SCR Robot",
+    title: "Collaborative Palletizers | 30 & 50 kg CR Series | SCR Robot",
     description:
-      "Compare CR30, CR50 and lifting models for carton palletizing. Stack up to 1,800 or 2,300 mm including the pallet. Get a workstation quote from SCR Robot.",
+      "Compare CR30, CR30L, CR50 and CR50L cobot palletizers for cartons. Stack up to 1,800 or 2,300 mm including the pallet. Get a workstation quote.",
   },
   "br-series": {
     title: "Robotic Case Packing Workstations | 30-50 kg | SCR Robot",

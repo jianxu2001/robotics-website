@@ -16,7 +16,7 @@ function contentLastModified(pathname: string) {
     "/solutions/robotic-bag-palletizing-system", "/industries/food-ingredients",
     "/products/sch-series/sch100-1950-1800"].includes(pathname)
     || /^\/products\/cr-series(?:\/|$)/.test(pathname)) {
-    return "2027-01-01T19:00:00.000Z";
+    return "2027-01-01T19:25:00.000Z";
   }
   if (pathname === "/zh" || pathname === "/zh/contact"
     || pathname === "/industries" || pathname === "/zh/industries"
