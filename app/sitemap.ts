@@ -12,6 +12,12 @@ import { selectionGuides, guidePath } from "@/lib/selection-guides";
 const lastModified = "2026-10-27T00:00:00.000Z";
 
 function contentLastModified(pathname: string) {
+  if (pathname === "/"
+    || pathname === "/products/cr-series"
+    || pathname === "/solutions/robotic-carton-palletizing-system"
+    || pathname === "/solutions/robotic-bag-palletizing-system") {
+    return "2027-01-01T19:17:00.000Z";
+  }
   if (pathname === "/" || pathname === "/zh"
     || pathname === "/contact" || pathname === "/zh/contact"
     || pathname === "/industries" || pathname === "/zh/industries"
