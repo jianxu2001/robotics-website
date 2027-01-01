@@ -1,3 +1,4 @@
+import { PalletizerQuote } from "@/components/palletizer-quote";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -96,7 +97,8 @@ export default async function SolutionDetailPage({
   const engineering = solutionEngineering[page.slug];
   const sourcePath = `/solutions/${page.slug}`;
   const topic = page.inquiryTopic;
-  const projectHref = projectContactHref(sourcePath, topic);
+  const palletizing = topic === "carton-palletizing" || topic === "bag-palletizing";
+  const projectHref = palletizing ? "#quote" : projectContactHref(sourcePath, topic);
   const photosHref = projectContactHref(sourcePath, topic, "en", "photos");
   const photos = photoContactLinks("en", { topic, sourcePath });
 
@@ -132,8 +134,8 @@ export default async function SolutionDetailPage({
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/72">
               {page.heroDescription}
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <CtaLink href={projectHref}>Request Engineering Review</CtaLink>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <CtaLink href={projectHref}>{palletizing ? "Get a Palletizer Quote" : "Request Engineering Review"}</CtaLink>
               <CtaLink href={photos.whatsapp} variant="secondary">
                 Send Photos on WhatsApp
               </CtaLink>
@@ -142,7 +144,7 @@ export default async function SolutionDetailPage({
             {topic === "bag-palletizing" && (
               <div className="mt-5">
                 <Link href="/solutions/robotic-carton-palletizing-system" className="text-sm font-semibold text-[#ffd36b] underline underline-offset-4">
-                  Explore robotic carton palletizing
+                  Handling boxes? See our cobot carton palletizers
                 </Link>
               </div>
             )}
@@ -155,6 +157,8 @@ export default async function SolutionDetailPage({
             </figure>
           </div>
         </section>
+
+        {palletizing && <PalletizerQuote topic={topic} sourcePath={sourcePath} />}
 
         {topic === "carton-palletizing" && (
           <section className="border-b border-white/10">
@@ -384,14 +388,14 @@ export default async function SolutionDetailPage({
                     Ready to discuss your {page.title.toLowerCase()} project?
                   </h2>
                   <p className="mt-4 max-w-3xl leading-7 text-white/62">
-                    Send product photos, unit weight, dimensions, target output,
+                    {palletizing ? "Send the package weight and target output for an initial quote. We can review photos, dimensions and layout with you afterwards." : <>Send product photos, unit weight, dimensions, target output,
                     layout, and destination country. SCR Robot will recommend a
                     practical {page.slug.includes("palletizing") && !page.slug.includes("depalletizing") ? "palletizing" : page.slug.includes("breaking") ? "bag breaking and feeding" : "depalletizing"} system scope and the next engineering
-                    discussion.
+                    discussion.</>}
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                  <CtaLink href={projectHref}>Request Engineering Review</CtaLink>
+                  <CtaLink href={projectHref}>{palletizing ? "Get a Palletizer Quote" : "Request Engineering Review"}</CtaLink>
                   <CtaLink href={photos.whatsapp} variant="secondary">
                     Send Photos on WhatsApp
                   </CtaLink>

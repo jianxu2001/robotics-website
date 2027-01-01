@@ -1,3 +1,4 @@
+import { PalletizerQuote } from "@/components/palletizer-quote";
 import { isProductRender } from "@/lib/product-media";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,11 +22,11 @@ import { whatsappUrl } from "@/lib/contact";
 import { absoluteUrl, getOrganizationJsonLd, localizedAlternates, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Collaborative Palletizing Systems for Cartons | SCR Robot",
+  title: "Cobot Palletizer Manufacturer | 30 kg & 50 kg | SCR Robot",
   description:
-    "Compare SCR Robot’s 30 kg and 50 kg collaborative palletizers for cartons. Compare fixed-base and lifting workstations and request a configuration for your line.",
+    "SCR Robot builds collaborative palletizers in Guangzhou, China. Compare 30 kg and 50 kg models for carton stacking up to 2.3 m and request a factory quote.",
   openGraph: {
-    title: "Collaborative Palletizing Systems for Cartons | SCR Robot",
+    title: "Cobot Palletizer Manufacturer | 30 kg & 50 kg | SCR Robot",
     description: "30 kg and 50 kg CR workstations for end-of-line carton palletizing.",
     images: [crWorkstationIllustration.src],
   },
@@ -77,7 +78,7 @@ const buyerAssurance = [
   "Robot payload, reach, repeatability, and working envelope are checked against the real product and line layout.",
   "System scope can include grippers, conveyors, safety guarding, PLC/HMI, vision, and non-standard fixtures.",
   "Technical proposals are written for overseas B2B buyers who need internal review, approval, and budget justification.",
-  "Inquiry routing is configured for direct email delivery and WhatsApp follow-up, reducing missed sales opportunities.",
+  "Send a photo of your conveyor exit by email or WhatsApp so we can check how the robot will pick up each package.",
 ];
 
 const quoteInputs = [
@@ -106,8 +107,8 @@ const jsonLd = {
 export default function Home() {
   const homePhotos = photoContactLinks("en", { sourcePath: "/", topic: "carton-palletizing" });
   const homeInquiry = projectContactHref("/");
-  const featuredSeries = productSeries.filter((series) =>
-    ["sch-series", "scr-series", "er-series"].includes(series.slug),
+  const featuredSeries = ["cr-series", "sch-series", "scr-series"].flatMap((slug) =>
+    productSeries.filter((series) => series.slug === slug),
   );
 
   return (
@@ -125,19 +126,21 @@ export default function Home() {
             <div className="grid items-center gap-9 lg:grid-cols-[1fr_0.92fr] lg:gap-12">
               <div>
                 <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] text-white md:text-6xl">
-                  Collaborative Palletizing Systems for Cartons
+                  Collaborative Palletizers for Cartons
                 </h1>
                 <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
-                  Compare 30 kg and 50 kg CR workstations for end-of-line carton stacking.
-                  Choose a fixed base or a lifting column to fit your target pallet height.
+                  Our Guangzhou factory builds cobot palletizers with 30 kg or 50 kg payloads.
+                  Stack up to 1.8 m with a fixed base or 2.3 m with a lifting column, including the pallet.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <CtaLink href="/products/cr-series">Compare CR Palletizers</CtaLink>
-                  <CtaLink href={homePhotos.whatsapp} variant="secondary">Send Carton Details on WhatsApp</CtaLink>
+                  <CtaLink href="#quote">Get a Palletizer Quote</CtaLink>
+                  <CtaLink href={homePhotos.whatsapp} variant="secondary">Ask on WhatsApp</CtaLink>
                 </div>
-                <Link href="/solutions/robotic-carton-palletizing-system" className="mt-5 inline-flex text-sm font-semibold text-[#ffe0a0] underline underline-offset-4">
-                  Explore the carton palletizing system
-                </Link>
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#ffe0a0] underline underline-offset-4">
+                  <Link href="/products/cr-series#compare-cr-models">Compare all four CR models</Link>
+                  <Link href="/solutions/robotic-carton-palletizing-system">Carton palletizing system</Link>
+                  <Link href="/solutions/robotic-bag-palletizing-system">Palletizing bags?</Link>
+                </div>
               </div>
 
               <figure className="overflow-hidden rounded-xl border border-white/15 bg-[#f0f2f3]">
@@ -168,45 +171,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Send Your Product Photos and Layout */}
-        <section className="border-y border-white/10 bg-[#0f1318]">
-          <div className="section-shell text-center">
-            <SectionHeading
-              eyebrow="Start with your product"
-              title="Send Your Product Photos and Layout"
-              description="Our engineering team maps the right robot, gripper, conveyor, and cell layout to your production data."
-              align="center"
-            />
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {[
-                {
-                  title: "Not sure which model?",
-                  description:
-                    "Share your product photos, bag or carton size, unit weight, and target throughput. We will narrow the robot family and payload for you.",
-                },
-                {
-                  title: "Engineering recommendation",
-                  description:
-                    "After reviewing your data, our team proposes a practical palletizing, depalletizing, bag feeding, or powder handling solution matched to your line.",
-                },
-                {
-                  title: "No commitment needed",
-                  description:
-                    "The first engineering review is technical guidance. You get a clear proposal direction before any purchase decision.",
-                },
-              ].map((item) => (
-                <div key={item.title} className="steel-panel p-6 text-left">
-                  <div className="mb-4 h-1 w-12 bg-[#f5b41b]" />
-                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-white/62">{item.description}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-10">
-              <CtaLink href={homeInquiry}>Request Engineering Review</CtaLink>
-            </div>
-          </div>
-        </section>
+        <PalletizerQuote sourcePath="/" topic="carton-palletizing" />
 
         {/* Core Automation Solutions */}
         <section className="section-shell">
@@ -334,8 +299,8 @@ export default function Home() {
           <div className="section-shell">
             <SectionHeading
               eyebrow="Featured robot series"
-              title="Core robot families for palletizing, heavy handling, and flexible automation."
-              description="Representative series from the catalog are shown below. The full product range includes ECR, SCH, SAR, SCR, SRL, STC, and ER platforms."
+              title="Choose a robot for your end-of-line load"
+              description="Compare CR collaborative palletizers for cartons with SCH and SCR industrial robots for heavier loads."
             />
             <div className="mt-12 grid gap-6 lg:grid-cols-3">
               {featuredSeries.map((series) => (
@@ -494,9 +459,9 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <SectionHeading
-                eyebrow="Buyer confidence"
-                title="Built to reduce uncertainty before a purchase decision."
-                description="A serious robot project needs technical clarity, responsive communication, and enough detail for the buyer's engineering and purchasing teams to move forward."
+                eyebrow="Quotation scope"
+                title="What will your quotation cover?"
+                description="Tell us what you already have on site. We can separate the robot and tooling from equipment you plan to source locally."
               />
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {buyerAssurance.map((item) => (

@@ -272,9 +272,9 @@ const productSeriesMetadataOverrides: Record<
       "Explore the STC10 press transfer robot: 10 kg payload and 1,450 mm reach. Review catalog specifications and a real multi-press loading and unloading video.",
   },
   "cr-series": {
-    title: "Collaborative Palletizing Robots | 30-50 kg | SCR Robot",
+    title: "30 kg & 50 kg Cobot Palletizers | CR Series | SCR Robot",
     description:
-      "Compare 30 kg and 50 kg collaborative palletizers with 1,900 mm reach. Fixed-base and lifting workstations for carton palletizing. Request a quote.",
+      "Compare CR30, CR50 and lifting models for carton palletizing. Stack up to 1,800 or 2,300 mm including the pallet. Get a workstation quote from SCR Robot.",
   },
   "br-series": {
     title: "Robotic Case Packing Workstations | 30-50 kg | SCR Robot",
@@ -329,11 +329,12 @@ export function getProductModelMetaTitle(model: ProductModel, locale: "en" | "zh
     return `${model.name} Press Transfer Robot | ${model.payload} | SCR Robot`;
   }
   if (model.seriesSlug === "cr-series") {
-    return `${model.name} Collaborative Palletizer | ${model.payload} | SCR Robot`;
+    return `${model.name} | ${model.payload} ${model.name.includes("L-") ? "Lifting" : "Fixed-Base"} Cobot Palletizer | SCR Robot`;
   }
   if (model.seriesSlug === "br-series") {
     return `${model.name} Robotic Case Packer | ${model.payload} | SCR Robot`;
   }
+  if (model.name === "SCH100-1950-1800") return "SCH100-1950-1800 | 100 kg Palletizing Robot | SCR Robot";
   const title = `${model.name} Robot | ${model.payload}, ${model.reach} | SCR Robot`;
 
   if ([...title].length <= 70) {
@@ -345,6 +346,14 @@ export function getProductModelMetaTitle(model: ProductModel, locale: "en" | "zh
 
 export function getProductModelMetaDescription(model: ProductModel, locale: "en" | "zh" = "en") {
   if (locale === "zh") return model.positioningZh ?? `${model.name}，负载 ${model.payload}，臂展 ${model.reach}，查看完整技术参数和原始产品画册。`;
+  if (model.seriesSlug === "cr-series") {
+    const height = model.specifications?.find((spec) => spec.name === "Palletizing height, including pallet")?.value;
+    const base = model.name.includes("L-") ? "lifting column" : "fixed base";
+    if (height) return `${model.name} carton palletizer with a ${base}, ${model.payload} maximum payload and ${model.reach} reach. Stacking height ${height} including the pallet.`;
+  }
+  if (model.name === "SCH100-1950-1800") {
+    return "Review the SCH100 four-axis robot for palletizing and bag handling. Check 100 kg payload, 1,950 mm reach, tooling and layout, or request a quote.";
+  }
   if (model.specifications) return model.positioning;
   return `${model.name}: ${model.payload} payload, ${model.reach} reach, ${model.repeatability} repeatability. Request SCR Robot selection help for ${model.applications[0].toLowerCase()} projects.`;
 }

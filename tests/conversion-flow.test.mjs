@@ -78,3 +78,37 @@ test("carton application navigation leads to the carton solution with a direct i
   assert.ok(carton.recommendedSeries.includes("CR Series"));
   assert.ok(industrySolutionsZh.find((entry) => entry.slug === "palletizing").recommendedSeries.includes("CR Series"));
 });
+
+test("palletizer links ask for the right units and keep the model and source", () => {
+  for (const [topic, units, other] of [["carton-palletizing", "Cartons per minute", "Bags per hour"], ["bag-palletizing", "Bags per hour", "Cartons per minute"]]) {
+    const cartons = topic === "carton-palletizing";
+    const sourcePath = cartons ? "/products/cr-series/cr50l-1900" : "/solutions/robotic-bag-palletizing-system";
+    const links = photoContactLinks("en", {topic, sourcePath, model: cartons ? "CR50L-1900" : undefined});
+    for (const body of [new URL(links.whatsapp).searchParams.get("text"), new URL(links.email).searchParams.get("body")]) {
+      assert.ok(body.includes(units) && !body.includes(other));
+      assert.ok(body.includes(sourcePath));
+      assert.equal(body.includes("CR50L-1900"), cartons);
+      assert.ok(body.includes("quote"));
+    }
+  }
+});
+
+test("all four CR quotes preserve catalog height, payload, source and model", async () => {
+  const { productModels } = await import("../lib/product-data.ts");
+  const { getProductModelMetaTitle, getProductModelMetaDescription } = await import("../lib/seo.ts");
+  const { validateInquiry } = await import("../lib/inquiry.ts");
+  const models = productModels.filter(m => m.seriesSlug === "cr-series");
+  assert.equal(models.length, 4);
+  for (const model of models) {
+    const title = getProductModelMetaTitle(model);
+    const description = getProductModelMetaDescription(model);
+    assert.ok(title.includes(model.name) && title.includes(model.payload));
+    assert.ok(description.includes(model.name.includes("L-") ? "2,300 mm" : "1,800 mm"));
+    const sourcePath = "/products/cr-series/" + model.slug;
+    const quote = normalizeInquiry({ name: "Test", email: "test@example.com", message: "12 kg per carton", series: model.name, application: "Carton palletizing", sourcePath });
+    assert.equal(validateInquiry(quote), "");
+    for (const body of [buildHtml(quote), buildPlainText(quote)]) {
+      assert.ok(body.includes(model.name) && body.includes(sourcePath) && body.includes("Carton palletizing"));
+    }
+  }
+});

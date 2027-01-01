@@ -1,9 +1,10 @@
+import { PalletizerQuote } from "@/components/palletizer-quote";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaLink } from "@/components/cta-link";
 import { SiteHeader } from "@/components/site-header";
 import { productModelEnvironment, type ProductModel, type ProductModelSpec } from "@/lib/product-data";
-import { getProductModelFaqs } from "@/lib/seo";
+import { getProductModelFaqs, getProductModelMetaDescription } from "@/lib/seo";
 import { modelInquiryHref } from "@/lib/product-selection";
 import { photoContactLinks } from "@/lib/contact-context";
 import { stc10CasePaths } from "@/lib/stc10-case";
@@ -37,6 +38,8 @@ export function ProductModelDetail({ model, locale = "en" }: { model: ProductMod
   const prefix = zh ? "/zh" : "";
   const pathname = `/products/${model.seriesSlug}/${model.slug}`;
   const isCrSeries = model.seriesSlug === "cr-series";
+  const inlineQuote = isCrSeries && !zh;
+  const quoteHref = inlineQuote ? "#quote" : modelInquiryHref(model, locale);
   const crPhotos = isCrSeries ? photoContactLinks(locale, {
     topic: "carton-palletizing",
     model: model.name,
@@ -78,8 +81,8 @@ export function ProductModelDetail({ model, locale = "en" }: { model: ProductMod
         <div className="self-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#f5b41b]">{zh ? (model.categoryZh ?? "工业机器人") : model.category}</p>
           <h1 className="mt-5 break-words text-3xl font-semibold leading-tight sm:text-4xl xl:text-5xl">{model.name}</h1>
-          <p className="mt-6 text-lg leading-8 text-white/70">{zh ? (model.positioningZh ?? `${model.name}，最大负载 ${model.payload}，臂展 ${model.reach}。选型请结合夹具重量、产品尺寸、工作范围和目标节拍。`) : model.positioning}</p>
-          <div className="mt-8 flex flex-wrap gap-3"><CtaLink href={modelInquiryHref(model, locale)}>{zh ? "咨询此型号与报价" : "Enquire About This Model"}</CtaLink>{crPhotos && <CtaLink href={crPhotos.whatsapp} variant="secondary">{zh ? "用 WhatsApp 发送纸箱资料" : "Send Carton Details on WhatsApp"}</CtaLink>}<a href={catalog} className="inline-flex items-center rounded-md border border-white/20 px-5 py-3 text-sm font-semibold transition hover:border-[#f5b41b]">{zh ? "下载产品画册 PDF" : "Download Catalog PDF"}</a></div>
+          <p className="mt-6 text-lg leading-8 text-white/70">{zh ? (model.positioningZh ?? `${model.name}，最大负载 ${model.payload}，臂展 ${model.reach}。选型请结合夹具重量、产品尺寸、工作范围和目标节拍。`) : inlineQuote ? getProductModelMetaDescription(model) : model.positioning}</p>
+          <div className="mt-8 flex flex-wrap gap-3"><CtaLink href={quoteHref}>{zh ? "咨询此型号与报价" : inlineQuote ? "Get a Quote" : "Enquire About This Model"}</CtaLink>{crPhotos && <CtaLink href={crPhotos.whatsapp} variant="secondary">{zh ? "用 WhatsApp 发送纸箱资料" : "Send Carton Details on WhatsApp"}</CtaLink>}<a href={catalog} className="inline-flex items-center rounded-md border border-white/20 px-5 py-3 text-sm font-semibold transition hover:border-[#f5b41b]">{zh ? "下载产品画册 PDF" : "Download Catalog PDF"}</a></div>
           {model.name === "STC10-1450-400" && <Link href={stc10CasePaths[locale]} className="mt-5 inline-flex text-sm font-semibold text-[#f5b41b] hover:text-[#ffd36b]">{zh ? "观看 STC10 冲压线应用案例与现场视频 →" : "Watch the STC10 press automation case and site video →"}</Link>}
           {model.name === "SCH100-1950-1800" && <Link href={sch100CasePaths[locale]} className="mt-5 inline-flex text-sm font-semibold text-[#f5b41b] hover:text-[#ffd36b]">{zh ? "观看 SCH100 定制地轨拆包上料案例 · 标准机不带地轨 →" : "Watch SCH100 bag feeding with a custom track · standard robot excludes track →"}</Link>}
           {model.name === "CR50L-1900" && <Link href={cr50lCasePaths[locale]} className="mt-5 inline-flex text-sm font-semibold text-[#f5b41b] hover:text-[#ffd36b]">{zh ? "查看 CR50L 升降式纸箱码垛配置" : "View the CR50L lifting configuration"}</Link>}
@@ -87,6 +90,7 @@ export function ProductModelDetail({ model, locale = "en" }: { model: ProductMod
         </div>
         <div className={`relative min-h-80 overflow-hidden rounded-xl border border-white/[0.06] lg:min-h-[480px] ${isProductRender(model.image) ? "product-stage" : "bg-[#0c0f13]"}`}><Image src={model.image} alt={`${model.name} ${zh ? (model.categoryZh ?? "工业机器人") : model.category}`} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className={isProductRender(model.image) ? "product-image" : model.specifications ? "object-contain" : "object-cover"} /></div>
       </div></section>
+      {inlineQuote && <PalletizerQuote topic="carton-palletizing" sourcePath={pathname} model={model.name} />}
       <section className="section-shell">
         <div className="mb-8 max-w-3xl"><p className="text-sm font-semibold uppercase tracking-widest text-[#f5b41b]">{zh ? "技术规格" : "Technical specifications"}</p><h2 className="mt-3 text-3xl font-semibold">{zh ? `${model.name} 产品参数` : `${model.name} specifications`}</h2><p className="mt-4 leading-7 text-white/60">{zh ? "参数用于初步选型。最终配置需结合产品、夹具负载、重心及产线布局确认。" : "Use these specifications for preliminary selection. Confirm the final configuration against product data, tooling load, center of gravity and line layout."}</p></div>
         <div className="grid min-w-0 items-start gap-8 lg:grid-cols-2">
@@ -105,7 +109,7 @@ export function ProductModelDetail({ model, locale = "en" }: { model: ProductMod
         <h2 className="mb-6 text-2xl font-semibold">{zh ? "选型常见问题" : "FAQ"}</h2>
         <div className="grid gap-4 md:grid-cols-2">{getProductModelFaqs(model, locale).map((faq) => <div key={faq.question} className="rounded-lg border border-white/10 p-5"><h3 className="font-semibold">{faq.question}</h3><p className="mt-3 leading-7 text-white/60">{faq.answer}</p></div>)}</div>
       </section>
-      <section className="border-t border-white/10 bg-[#0c0f13]"><div className="section-shell flex flex-col justify-between gap-7 md:flex-row md:items-center"><div><h2 className="text-2xl font-semibold">{zh ? "确认这款产品是否适合您的产线" : "Check this model against your production line"}</h2><p className="mt-4 max-w-3xl leading-7 text-white/60">{zh ? "请提供产品照片、重量、尺寸、产能、托盘或纸箱规格及现场布局，便于确认设备配置。" : "Send product photos, weight, dimensions, target output, pallet or carton specifications and the available floor layout for configuration review."}</p></div><CtaLink href={modelInquiryHref(model, locale)}>{zh ? "发送项目需求" : "Send Project Details"}</CtaLink></div></section>
+      <section className="border-t border-white/10 bg-[#0c0f13]"><div className="section-shell flex flex-col justify-between gap-7 md:flex-row md:items-center"><div><h2 className="text-2xl font-semibold">{zh ? "确认这款产品是否适合您的产线" : "Check this model against your production line"}</h2><p className="mt-4 max-w-3xl leading-7 text-white/60">{zh ? "请提供产品照片、重量、尺寸、产能、托盘或纸箱规格及现场布局，便于确认设备配置。" : inlineQuote ? "Share the carton weight and target output to start. Send drawings later if needed." : "Send product photos, weight, dimensions, target output, pallet or carton specifications and the available floor layout for configuration review."}</p></div><CtaLink href={quoteHref}>{zh ? "发送项目需求" : inlineQuote ? "Get a Quote" : "Send Project Details"}</CtaLink></div></section>
     </main>
   </>;
 }

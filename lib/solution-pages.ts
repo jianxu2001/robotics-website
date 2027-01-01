@@ -371,14 +371,14 @@ export const solutionPages: SolutionPage[] = [
     inquiryTopic: "bag-palletizing",
     title: "Robotic Bag Palletizing System",
     seoTitle:
-      "Robotic Bag Palletizing System for 20–50 kg Bags | SCR Robot",
+      "Robotic Bag Palletizer for 20–50 kg Bags | SCR Robot",
     description:
-      "Robotic bag palletizing systems for 20–50 kg filled bags. Automatic pallet stacking with configurable patterns, bag flattening, and conveyor integration. Request engineering review.",
+      "Automate bag stacking for 20–50 kg sacks. Compare gripper options for flour, feed and fertilizer. Get a robot quote based on bag weight and bags per hour.",
     eyebrow: "Bag palletizing automation",
     heroTitle:
-      "Robotic Bag Palletizing System for 20–50 kg Bags",
+      "Robotic Bag Palletizer for 20–50 kg Bags",
     heroDescription:
-      "SCR Robot builds end-of-line robotic bag palletizing cells that stack filled 20–50 kg bags onto pallets with configurable patterns, layer heights, and discharge sequences. The system covers robot arm, bag infeed conveyor, bag flattening or positioning unit, custom bag gripper, pallet magazine or dispenser, safety fencing, pallet pattern programming, and PLC/HMI control — engineered to your bag type, throughput, and pallet specification.",
+      "Stack filled sacks directly from your bagging line. We match the bag palletizing robot and gripper to the bag surface, fill level and hourly output. Keep your existing conveyor where it fits.",
     ...applicationImageFields("bag-palletizing"),
     painPoints: [
       {
@@ -538,11 +538,11 @@ export const solutionPages: SolutionPage[] = [
     slug: "robotic-carton-palletizing-system",
     inquiryTopic: "carton-palletizing",
     title: "Carton Palletizing System",
-    seoTitle: "Robotic Carton Palletizing System | SCR Robot",
-    description: "Plan a collaborative carton palletizing system from conveyor infeed to pallet exchange. Compare CR workstation configurations and request a quote.",
+    seoTitle: "Robotic Carton Palletizing System for Boxes & Cases | SCR Robot",
+    description: "Choose a case palletizer for sealed boxes. Compare fixed and lifting cobots, gripper options and conveyor integration. Request a quote for your packing line.",
     eyebrow: "End-of-line automation",
     heroTitle: "Robotic Carton Palletizing System",
-    heroDescription: "Stack sealed cartons from a conveyor onto pallets using an SCR CR collaborative palletizer. Configure carton pickup, pallet positions and stack height around the end of your packing line.",
+    heroDescription: "Move sealed boxes from your packing conveyor onto pallets. A CR cobot stacks cases up to 1.8 m on a fixed base or 2.3 m with a lifting column, including the pallet.",
     image: crWorkstationIllustration.src,
     imageAlt: "CR collaborative palletizer with carton pickup tooling and conveyor infeed",
     imageCaption: crWorkstationIllustration.captions.en,
@@ -604,6 +604,14 @@ export const solutionPages: SolutionPage[] = [
       "Conveyor height, available floor space and pallet exchange method"
     ],
     faq: [
+      {
+        question: "What affects the price of a cobot palletizing system?",
+        answer: "The main choices are payload, fixed base or lifting column, and carton gripper. Ask for the robot, controller, software, base and tooling as one workstation. Tell us which conveyors and safety equipment are already on site so we can list integration and additional equipment separately."
+      },
+      {
+        question: "Can one pick carry two boxes?",
+        answer: "For example, two 12 kg boxes and an 8 kg gripper total 32 kg. That exceeds the 30 kg rating, so start with a 50 kg model or a single-box pick. We still need to check the carton surface, load center, reach and cycle time."
+      },
       {
         question: "When should I choose a lifting carton palletizer?",
         answer: "Check the lowest pickup and highest pallet layer with clearance for the tool and cartons. CR30L and CR50L add a lifting column with a standard 500 mm stroke. CR30 and CR50 are fixed-base options."

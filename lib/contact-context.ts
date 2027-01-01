@@ -30,15 +30,20 @@ export function projectContactHref(sourcePath: string, topic?: InquiryTopic, loc
 export function photoContactLinks(locale: ContactLocale, context: { topic?: InquiryTopic; model?: string; sourcePath?: string } = {}) {
   const zh = locale === "zh";
   const source = cleanSourcePath(context.sourcePath);
+  const palletizing = !zh && (context.topic === "carton-palletizing" || context.topic === "bag-palletizing");
   const text = [
+    palletizing ? "Hello SCR Robot, could you recommend a palletizer and send a quote?" :
     zh ? "您好，我想咨询 SCR 机器人选型。" : "Hello, I would like SCR Robot selection advice.",
     context.topic ? `${zh ? "工艺" : "Application"}: ${inquiryTopics[context.topic][locale]}` : "",
     context.model ? `${zh ? "型号" : "Model"}: ${context.model}` : "",
     source ? `${zh ? "参考页面" : "Reference page"}: https://www.scr-robot.com${source === "/" ? "" : source}` : "",
+    palletizing ? (context.topic === "carton-palletizing"
+      ? "Carton weight and size: \nCartons per minute: \nLoaded pallet height: "
+      : "Bag material and weight: \nBags per hour: \nPallet size: ") :
     zh ? "我会在此附上产品照片或现场视频，请协助评估。" : "I will attach product photos or a site video here for review.",
   ].filter(Boolean).join("\n");
   return {
     whatsapp: `https://wa.me/8613266005525?text=${encodeURIComponent(text)}`,
-    email: `mailto:jianxu2001@gmail.com?subject=${encodeURIComponent(zh ? "SCR 机器人项目资料与选型咨询" : "SCR Robot project photos and selection inquiry")}&body=${encodeURIComponent(text)}`,
+    email: `mailto:jianxu2001@gmail.com?subject=${encodeURIComponent(palletizing ? "Palletizer quote request" : zh ? "SCR 机器人项目资料与选型咨询" : "SCR Robot project photos and selection inquiry")}&body=${encodeURIComponent(text)}`,
   };
 }

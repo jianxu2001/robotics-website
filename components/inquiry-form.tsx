@@ -26,7 +26,7 @@ const copy = {
     quickInquiry: "Quick Inquiry",
     name: "Name",
     namePlaceholder: "Your name",
-    email: "Company Email",
+    email: "Email",
     emailPlaceholder: "name@company.com",
     phone: "Phone / Mobile Number (optional)",
     phonePlaceholder: "+Country code and phone number",
@@ -129,20 +129,46 @@ const copy = {
   },
 };
 
-export function InquiryForm({
+type QuickQuote = {
+  topic: "carton-palletizing" | "bag-palletizing";
+  sourcePath: string;
+  model?: string;
+};
+
+export function InquiryForm(props: InquiryFormProps) {
+  const params = useSearchParams();
+  return <InquiryFields {...props} modelKey={params.get("model")} topic={getInquiryTopic(params.get("topic"))}
+    sourcePath={cleanSourcePath(params.get("source")) || (props.locale === "zh" ? "/zh/contact" : "/contact")} />;
+}
+
+export function QuickQuoteForm({ topic, sourcePath, model }: QuickQuote) {
+  return <InquiryFields key={sourcePath} quick modelKey={null} topic={topic} sourcePath={sourcePath}
+    initialSeries={model || (topic === "carton-palletizing" ? "CR Series" : "Not sure")}
+    seriesOptions={[]} applicationOptions={[]} modelOptions={[]} />;
+}
+
+function InquiryFields({
+  quick = false,
+  initialSeries,
+  modelKey,
+  topic,
+  sourcePath,
   locale = "en",
   seriesOptions,
   applicationOptions,
   modelOptions,
-}: InquiryFormProps) {
+}: InquiryFormProps & {
+  quick?: boolean;
+  initialSeries?: string;
+  modelKey: string | null;
+  topic?: keyof typeof inquiryTopics;
+  sourcePath: string;
+}) {
   const t = copy[locale];
-  const params = useSearchParams();
-  const modelKey = params.get("model");
-  const topic = getInquiryTopic(params.get("topic"));
-  const sourcePath = cleanSourcePath(params.get("source")) || (locale === "zh" ? "/zh/contact" : "/contact");
+  const cartons = topic === "carton-palletizing";
   const inquiryModel = modelOptions.find((model) => model.key === modelKey);
   const [choice, setChoice] = useState<{ key: string | null | undefined; value: string }>({ key: undefined, value: "" });
-  const selectedSeries = choice.key === modelKey ? choice.value : inquiryModel?.name ?? t.notSure;
+  const selectedSeries = choice.key === modelKey ? choice.value : inquiryModel?.name ?? initialSeries ?? t.notSure;
   const [state, setState] = useState<SubmitState>({ status: "idle", message: "" });
   const [fallbackBody, setFallbackBody] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
@@ -195,13 +221,15 @@ export function InquiryForm({
         throw new Error("Inquiry delivery failed.");
       }
       const result = await response.json();
-      if (result.ok !== true) throw new Error("Inquiry acknowledgement missing.");
+      if (result.ok !== true || typeof result.reference !== "string" || !/^SCR-[0-9a-f-]{36}$/i.test(result.reference)) {
+        throw new Error("Inquiry acknowledgement missing.");
+      }
 
       form.reset();
-      if (!payload.website && typeof result.reference === "string" && /^SCR-[0-9a-f-]{36}$/i.test(result.reference)) {
+      if (!payload.website) {
         trackAnalytics("generate_lead", { language: locale, inquiry_topic: topic, delivery_result: "acknowledged" });
       }
-      setState({ status: "success", message: t.success, reference: typeof result.reference === "string" ? result.reference : undefined });
+      setState({ status: "success", message: t.success, reference: result.reference });
     } catch {
       trackAnalytics("inquiry_error", { language: locale, inquiry_topic: topic, delivery_result: "unconfirmed" });
       setState({ status: "error", message: t.error, showFallback: true });
@@ -211,16 +239,16 @@ export function InquiryForm({
   }
 
   return <>
-    <section aria-label={t.photosTitle} className="mb-6 rounded-lg border border-[#f5b41b]/25 bg-[#f5b41b]/5 p-5">
+    {!quick && <section aria-label={t.photosTitle} className="mb-6 rounded-lg border border-[#f5b41b]/25 bg-[#f5b41b]/5 p-5">
       <h2 className="font-semibold text-white">{t.photosTitle}</h2>
       <p className="mt-2 text-sm leading-6 text-white/60">{acceptingInquiries === false ? (locale === "zh" ? "请在 WhatsApp 或邮件应用中附上产品照片、视频或布局。" : "Attach product photos, a site video or layout in WhatsApp or your email app.") : t.photosHint}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <a href={photoLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-md bg-[#f5b41b] px-4 py-3 text-sm font-semibold text-black">{t.photosWhatsapp}</a>
         <a href={photoLinks.email} className="rounded-md border border-white/20 px-4 py-3 text-sm font-semibold text-white">{t.photosEmail}</a>
       </div>
-    </section>
+    </section>}
     {acceptingInquiries === false ? <p role="status" className="rounded-lg border border-[#f5b41b]/30 p-5 leading-7 text-white/75">{t.unavailable}<br /><a href="tel:+8613266005525" className="text-[#ffd36b]">+86 13266005525</a></p> :
-    <form onSubmit={handleSubmit} onFocusCapture={(event) => {
+    <form method="post" onSubmit={handleSubmit} onFocusCapture={(event) => {
       if (!started.current && /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) {
         started.current = true; trackAnalytics("inquiry_start", { language: locale, inquiry_topic: topic });
       }
@@ -235,6 +263,31 @@ export function InquiryForm({
         aria-hidden="true"
       />
 
+      {quick ? <>
+        <input type="hidden" name="application" value={contextApplication} />
+        <input type="hidden" name="series" value={selectedSeries} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid min-w-0 gap-2 text-sm text-white/85">
+            Name
+            <input name="name" required autoComplete="name" maxLength={120}
+              className="h-12 min-w-0 rounded-md border border-white/20 bg-black/20 px-3 text-base text-white focus:border-[#f5b41b]" />
+          </label>
+          <label className="grid min-w-0 gap-2 text-sm text-white/85">
+            Email for your quote
+            <input name="email" type="email" required autoComplete="email" maxLength={160}
+              className="h-12 min-w-0 rounded-md border border-white/20 bg-black/20 px-3 text-base text-white focus:border-[#f5b41b]" />
+          </label>
+        </div>
+        <label className="grid min-w-0 gap-2 text-sm text-white/85">
+          {cartons ? "What cartons do you need to stack?" : "What bags do you need to stack?"}
+          <textarea name="message" required minLength={10} maxLength={3000} rows={3}
+            className="w-full min-w-0 rounded-md border border-white/20 bg-black/20 p-3 text-base text-white placeholder:text-white/55 focus:border-[#f5b41b]"
+            placeholder={cartons
+              ? "For example, 12 kg boxes, 8 per minute, 2 m including the pallet."
+              : "For example, 25 kg flour bags, 400 per hour, existing conveyor."} />
+          <span className="text-xs text-white/60">A short description is enough (10 characters minimum).</span>
+        </label>
+      </> : <>
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f5b41b]">
         {t.quickInquiry}
       </p>
@@ -377,7 +430,7 @@ export function InquiryForm({
           <input
             name="productWeight"
             className="h-12 rounded-md border border-white/12 bg-black/24 px-4 text-white outline-none transition placeholder:text-white/30 focus:border-[#f5b41b]"
-            placeholder={t.productWeightPlaceholder}
+            placeholder={cartons && locale === "en" ? "e.g., 12 kg per carton" : t.productWeightPlaceholder}
           />
         </label>
       </div>
@@ -388,7 +441,7 @@ export function InquiryForm({
           <input
             name="targetThroughput"
             className="h-12 rounded-md border border-white/12 bg-black/24 px-4 text-white outline-none transition placeholder:text-white/30 focus:border-[#f5b41b]"
-            placeholder={t.targetThroughputPlaceholder}
+            placeholder={cartons && locale === "en" ? "e.g., 8 cartons per minute" : t.targetThroughputPlaceholder}
           />
         </label>
         <label className="grid gap-2 text-sm text-white/72">
@@ -422,13 +475,14 @@ export function InquiryForm({
 
       </div>
       </details>
+      </>}
 
       <button
         type="submit"
         disabled={state.status === "submitting"}
         className="min-h-12 rounded-md bg-[#f5b41b] px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-black transition hover:bg-[#ffca45] disabled:cursor-not-allowed disabled:opacity-65"
       >
-        {state.status === "submitting" ? t.submitting : t.submit}
+        {state.status === "submitting" ? t.submitting : quick ? "Request a quote" : t.submit}
       </button>
       <p className="text-xs leading-6 text-white/50">{t.privacyNote}</p>
 
@@ -449,7 +503,7 @@ export function InquiryForm({
               <a className="text-[#f5b41b] underline-offset-4 hover:underline" href={mailtoHref}>
                 {t.emailSales}
               </a>
-              <a className="text-[#f5b41b] underline-offset-4 hover:underline" href={whatsappUrl}>
+              <a className="text-[#f5b41b] underline-offset-4 hover:underline" href={quick ? photoLinks.whatsapp : whatsappUrl}>
                 {t.whatsappCta}
               </a>
               <button type="button" className="text-[#f5b41b] underline-offset-4 hover:underline" onClick={async () => {
